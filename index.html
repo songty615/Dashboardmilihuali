@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS 계정 분석 리포트 · Lotte World Busan</title>
+<meta name="description" content="롯데월드 부산 SNS 계정 분석 리포트 · 釜山乐天世界 SNS 账号诊断 — Instagram · Facebook · X · TikTok · 抖音 · 小红书 멀티 플랫폼 벤치마크">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SNS 계정 분석 리포트 · Lotte World Busan">
+<meta property="og:description" content="공식 채널 4개 진단 + 한·중·일 멀티 플랫폼 벤치마크 (데이터 기준일 2026-11-21)">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ee2531">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="blob">M</div><b>Admin</b></div>
+  <div class="sbox"><span data-i="sideSearch"></span><span>⌘K</span></div>
+  <h4 data-i="sideTitle"></h4>
+  <div class="grp">
+    <div class="gl" data-i="sideG1"></div>
+    <button class="mi on" data-go="basic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="mAccount"></span></button>
+    <button class="mi" data-go="channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i="mChannels"></span><span class="cnt">4</span></button>
+    <button class="mi" data-go="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="mPosts"></span></button>
+    <button class="mi" data-go="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i="mBiz"></span></button>
+    <button class="mi" data-go="refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-i="mRefs"></span><span class="cnt">16</span></button>
+  </div>
+  <div class="grp">
+    <div class="gl" data-i="sideG2"></div>
+    <button class="mi" data-go="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="mSrc"></span></button>
+  </div>
+  <div class="foot"><b>Lotte World Busan</b><span data-i="sideFoot"></span></div>
+</aside>
+
+<div>
+  <div class="top">
+    <div class="nav"><span data-i="n1"></span><span data-i="n2"></span><span class="on" data-i="n3"></span><span data-i="n4"></span></div>
+    <div class="tr">
+      <span class="pill"><span data-i="snapLbl"></span> <b id="snapTop"></b></span>
+      <div class="lang"><button data-l="ko">한국어</button><button data-l="zh">中文</button></div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="ph">
+      <h1 data-i="pageTitle"></h1>
+      <div class="crumb"><span data-i="c1"></span>›<b data-i="c2"></b>
+        <button class="obtn" id="copyLink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="copy"></span></button>
+      </div>
+    </div>
+
+    <!-- search -->
+    <div class="card">
+      <form class="search" id="form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="url" autocomplete="off">
+        <button class="rbtn" type="submit"><span data-i="analyze"></span></button>
+      </form>
+      <div class="frow"><span class="fl" data-i="fChannel"></span><div id="pfChips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <div class="frow"><span class="fl" data-i="fAccount"></span><div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <div id="loading" style="display:none;margin-top:14px;border-top:1px solid var(--line2);padding-top:14px">
+        <div style="font-weight:700;font-size:13px" id="loadTitle"></div>
+        <ul class="steps" id="steps"></ul>
+      </div>
+    </div>
+
+    <!-- profile -->
+    <div class="prof sec" id="profWrap">
+      <div class="card">
+        <div class="pc" id="pc"></div>
+        <div class="pbtns" id="pbtns"></div>
+      </div>
+      <div class="card intro" id="intro"></div>
+    </div>
+
+    <div class="ptabs" id="ptabs"></div>
+    <div class="stabs" id="stabs">
+      <button data-p="basic" class="on" data-i="t1"></button>
+      <button data-p="channels" data-i="t2"></button>
+      <button data-p="posts" data-i="t3"></button>
+      <button data-p="biz" data-i="t4"></button>
+      <button data-p="refs" data-i="t5"></button>
+    </div>
+
+    <!-- BASIC -->
+    <div class="pane on" id="p-basic">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secCore"></h2><small data-i="secCoreSub"></small></div>
+        <div class="g g4" id="kpis"></div>
+        <div class="in" style="margin-top:12px">
+          <div class="sh" style="margin-bottom:8px"><h2 style="font-size:14px" data-i="cmpTitle"></h2>
+            <div class="r lg"><span><i style="background:var(--red)"></i><span data-i="lgThis"></span></span><span><i style="background:var(--gray)"></i>Everland</span></div></div>
+          <div id="cmp"></div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secHealth"></h2><small data-i="secHealthSub"></small></div>
+        <div class="g g2">
+          <div class="in"><div class="score"><div class="ring" id="ring"></div><div style="flex:1" id="dims"></div></div></div>
+          <div class="in"><div style="font-weight:800;font-size:14px;margin-bottom:4px" data-i="secDiag"></div><ul class="find" id="diag"></ul></div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secBench"></h2><small data-i="secBenchSub"></small></div>
+        <div class="g g2">
+          <div class="in"><div style="font-weight:800;font-size:13px;margin-bottom:6px" data-i="bF"></div><div id="benchF"></div></div>
+          <div class="in"><div style="font-weight:800;font-size:13px;margin-bottom:6px" data-i="bP"></div><div id="benchP"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANNELS -->
+    <div class="pane" id="p-channels">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secOverview"></h2><small data-i="overviewSub"></small></div>
+        <div class="g g3" id="ovKpis"></div>
+        <div class="tw" style="margin-top:14px"><table id="ovTable"></table></div>
+        <div class="hint" style="margin-top:10px" data-i="tableNote"></div>
+      </div>
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secKey"></h2></div>
+        <ul class="find" id="keyFind"></ul>
+      </div>
+    </div>
+
+    <!-- POSTS -->
+    <div class="pane" id="p-posts">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secImport"></h2><small data-i="importSub"></small></div>
+        <div class="g g2">
+          <div class="in">
+            <div class="hint" style="color:var(--ink2);margin-bottom:12px" data-i="importHow"></div>
+            <label style="font-size:12.5px;display:block;margin-bottom:10px"><span data-i="followers"></span><input id="impF" class="numin" type="number" value="60000"></label>
+            <textarea id="impData" placeholder="2026-11-15,1200,34,reel&#10;2026-11-12,640,12,photo&#10;2026-11-09,880,21,carousel"></textarea>
+            <div style="display:flex;gap:8px;margin-top:10px"><button class="rbtn" id="impRun" data-i="impRun"></button><button class="obtn" id="impClear" data-i="impClear"></button></div>
+          </div>
+          <div class="in" id="impOut"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFS -->
+    <div class="pane" id="p-refs">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secRefs"></h2><small data-i="refsSub"></small></div>
+        <div class="g g3" id="refKpis"></div>
+        <div class="frow" style="margin-top:16px"><span class="fl" data-i="thC"></span><div id="refChips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      </div>
+      <div class="card sec" id="accWrap">
+        <div class="sh"><h2 data-i="accTitle"></h2><small data-i="accSub"></small></div>
+        <div class="tw"><table id="accTable"></table></div>
+      </div>
+      <div class="card sec" id="postWrap">
+        <div class="sh"><h2 data-i="postTitle"></h2><small data-i="postSub"></small></div>
+        <div class="tw"><table id="postTable"></table></div>
+      </div>
+      <div class="card sec">
+        <div class="sh"><h2 data-i="insTitle"></h2></div>
+        <ul class="find" id="refIns"></ul>
+        <div class="hint" style="margin-top:12px" data-i="refNote"></div>
+      </div>
+    </div>
+
+    <!-- BIZ -->
+    <div class="pane" id="p-biz">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secBiz"></h2><small data-i="bizSub"></small></div>
+        <ul class="find" id="bizFind"></ul>
+      </div>
+    </div>
+
+    <footer id="src">
+      <b style="color:var(--ink)" data-i="srcTitle"></b>
+      <ul id="sources"></ul>
+      <div data-i="method"></div>
+      <div style="margin-top:14px">Copyright © 2026 M. All Rights Reserved.</div>
+    </footer>
+  </main>
+</div>
+</div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

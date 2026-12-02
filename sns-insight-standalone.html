@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS 계정 분석 리포트 · Lotte World Busan</title>
+<meta name="description" content="롯데월드 부산 SNS 계정 분석 리포트 · 釜山乐天世界 SNS 账号诊断 — Instagram · Facebook · X · TikTok · 抖音 · 小红书 멀티 플랫폼 벤치마크">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SNS 계정 분석 리포트 · Lotte World Busan">
+<meta property="og:description" content="공식 채널 4개 진단 + 한·중·일 멀티 플랫폼 벤치마크 (데이터 기준일 2026-11-21)">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ee2531">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIiBjeD0iMzAlIiBjeT0iMzAlIiByPSI4MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjBhMCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZjZiNmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMDQ4NDgiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjMwIiByeT0iMjciIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSIzMiIgeT0iNDMiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TTwvdGV4dD48L3N2Zz4=">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* SNS Insight · style */
+:root{
+  --bg:#f7f7f8; --card:#fff; --ink:#111; --ink2:#4b4b52; --ink3:#8e8e96; --line:#e9e9ec; --line2:#f1f1f3;
+  --red:#ee2531; --red-deep:#cf1723; --red-soft:#fdeced; --gray:#cfcfd4; --track:#efeff1;
+  --good:#1a9d55; --warn:#d68a00; --bad:#ee2531; --na:#a0a0a8;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Noto Sans SC",system-ui,-apple-system,sans-serif;font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html[lang=zh] body{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+/* sidebar */
+.side{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 18px;height:64px}
+.blob{width:38px;height:34px;border-radius:50% 50% 46% 54%/60% 60% 40% 40%;background:radial-gradient(circle at 30% 30%,#ffb0a0,#ff6b6b 60%,#f04848);color:#fff;font-weight:900;font-size:18px;line-height:1;display:grid;place-items:center;text-align:center}
+.brand b{font-size:14.5px}
+.sbox{margin:0 12px 12px;background:#f4f4f6;border-radius:9px;padding:9px 12px;color:var(--ink3);font-size:12.5px;display:flex;justify-content:space-between}
+.side h4{margin:6px 0 0;padding:12px 20px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+.grp{padding:16px 0 4px}
+.grp .gl{font-size:11.5px;color:var(--ink3);padding:0 20px 8px}
+.mi{display:flex;align-items:center;gap:10px;padding:8px 20px;margin:2px 10px;border-radius:8px;color:var(--ink2);font-size:13.5px;cursor:pointer;position:relative;border:0;background:none;width:calc(100% - 20px);text-align:left}
+.mi:hover{background:#f6f6f8}
+.mi.on{background:var(--red-soft);color:var(--red);font-weight:700}
+.mi.on::before{content:"";position:absolute;left:-10px;top:4px;bottom:4px;width:3px;background:var(--red);border-radius:0 3px 3px 0}
+.mi svg{width:16px;height:16px;flex:none}
+.mi .cnt{margin-left:auto;font-size:11px;background:#f0f0f2;border-radius:999px;padding:0 7px;color:var(--ink2)}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 20px;font-size:12px;color:var(--ink3)}
+.side .foot b{color:var(--ink);display:block;font-size:12.5px}
+
+/* topbar */
+.top{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}
+.nav{display:flex;gap:26px;height:100%}
+.nav span{display:flex;align-items:center;color:var(--ink2);font-size:13.5px;position:relative}
+.nav span.on{color:var(--ink);font-weight:700}
+.nav span.on::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:2px;background:var(--red)}
+.tr{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:12px;color:var(--ink2)}
+.lang button.on{background:var(--ink);color:#fff;font-weight:700}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink2)}
+.pill b{color:var(--ink)}
+
+/* main */
+.main{padding:30px 40px 0;max-width:1340px;width:100%;margin:0 auto}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ph h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.crumb{display:flex;gap:14px;align-items:center;color:var(--ink3);font-size:12.5px}
+.crumb b{color:var(--ink);font-weight:500}
+.obtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.in{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.sec{margin-top:16px}
+.sh{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.sh h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.sh small{color:var(--ink3);font-size:12px}
+.sh .r{margin-left:auto;color:var(--ink3);font-size:11.5px;display:flex;gap:12px;align-items:center}
+.lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.g{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:20px}}
+@media (max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.prof{grid-template-columns:1fr!important}}
+
+/* search */
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:0 6px 0 14px;height:44px;background:#fff}
+.search svg{width:16px;color:var(--ink3);flex:none}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:13.5px;min-width:0}
+.rbtn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.rbtn:hover{background:var(--red-deep)}
+.frow{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.frow .fl{width:70px;color:var(--ink2);font-size:12.5px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:#bbb}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.pf{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;color:#fff;letter-spacing:.2px}
+.pf.ig{background:#d62976}.pf.fb{background:#1877f2}
+.hint{color:var(--ink3);font-size:12px}
+
+/* profile */
+.prof{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.pc{display:flex;gap:16px;align-items:flex-start}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none;background:linear-gradient(135deg,#ff8a8a,#ee2531)}
+.av.fb{background:linear-gradient(135deg,#6aa8ff,#1877f2)}
+.pc h3{margin:2px 0 0;font-size:18px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vb{width:15px;height:15px;color:#1d9bf0}
+.tagg{font-size:11px;font-weight:500;background:#f2f2f4;color:var(--ink2);border-radius:5px;padding:1px 7px}
+.tagg.ok{background:#eaf7ef;color:var(--good)}
+.pc .s{color:var(--ink2);font-size:12.5px;margin-top:3px}
+.icons{display:flex;gap:6px;margin-top:10px}
+.icons a{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;text-decoration:none}
+.icons svg{width:15px;height:15px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.pbtns button,.pbtns a{height:40px;border-radius:8px;border:0;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.gbtn{background:#f1f1f3;color:var(--ink)}
+.pbtns .rbtn{justify-content:center}
+.intro .lbl{font-size:11.5px;color:var(--ink3)}
+.intro .bio{margin-top:6px;font-size:13.5px;white-space:pre-line;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}
+.stats div{padding-left:16px;border-left:1px solid var(--line2)}
+.stats div:first-child{padding-left:0;border-left:0}
+.stats small{font-size:11.5px;color:var(--ink3);display:block}
+.stats b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.intro .ft{margin-top:10px;color:var(--ink3);font-size:11.5px}
+
+/* tabs */
+.ptabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:26px}
+.ptabs button{border:0;background:none;padding:10px 2px;font-size:14px;color:var(--ink3);display:flex;gap:6px;align-items:center;position:relative}
+.ptabs button.on{color:var(--ink);font-weight:800}
+.ptabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red)}
+.ptabs svg{width:15px;height:15px}
+.stabs{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:9px;padding:3px;margin:12px 0 4px;background:#fff}
+.stabs button{border:0;background:none;padding:7px 16px;border-radius:7px;font-size:13px;color:var(--ink2)}
+.stabs button.on{background:#f1f1f3;color:var(--ink);font-weight:800}
+.pane{display:none}.pane.on{display:block}
+
+/* kpi */
+.kpi .k{font-size:12px;color:var(--ink2)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .v.na{font-size:15px;color:var(--na);padding:5px 0 4px}
+.kpi .d{font-size:11.5px;color:var(--ink3);margin-top:6px}
+.est{float:right;font-size:11px;color:var(--ink3)}
+
+/* compare bars (red over gray) */
+.cmp{display:grid;grid-template-columns:90px 1fr 170px;gap:16px;align-items:center;padding:7px 0}
+.cmp .n{font-size:12.5px;color:var(--ink2)}
+.cmp .bb{display:flex;flex-direction:column;gap:4px}
+.cmp .bb i{display:block;height:6px;border-radius:3px;transition:width .8s ease;width:0}
+.cmp .bb i.a{background:var(--red)}.cmp .bb i.b{background:var(--gray)}
+.cmp .vv{text-align:right;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+/* list bars */
+.lb{display:grid;grid-template-columns:1fr 1.6fr 52px;gap:12px;align-items:center;padding:6px 0;font-size:12.5px;color:var(--ink2)}
+.lb .t{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
+.lb .t i{display:block;height:100%;background:var(--gray);border-radius:3px;width:0;transition:width .8s ease}
+.lb.hl{color:var(--ink);font-weight:700}
+.lb.hl .t i{background:var(--red)}
+.lb>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lb .p{text-align:right;font-variant-numeric:tabular-nums}
+.lb .na{background:repeating-linear-gradient(45deg,#e6e6ea 0 4px,#f4f4f6 4px 8px)!important;width:100%!important}
+
+/* score ring */
+.score{display:flex;gap:26px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:34px;font-weight:800;line-height:1;display:block}
+.ring small{font-size:11px;color:var(--ink3)}
+.gr{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px}
+.mring{width:36px;height:36px;position:relative;display:inline-grid;place-items:center;font-size:11.5px;font-weight:800}
+.mring svg{position:absolute;inset:0}
+
+/* findings */
+.find{list-style:none;margin:0;padding:0}
+.find li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px;align-items:flex-start}
+.find li:last-child{border-bottom:0}
+.tg{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:1px;white-space:nowrap}
+.tg.bad{background:var(--red-soft);color:var(--red)}.tg.warn{background:#fff3df;color:#a86800}.tg.good{background:#e8f6ee;color:var(--good)}.tg.op{background:#eef0ff;color:#4a55c9}
+.find a{color:var(--ink3);text-decoration:none;font-size:12px;margin-left:4px}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th{background:#fafafb;font-size:12px;color:var(--ink2);font-weight:500;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fcfcfd}
+.who{display:flex;gap:10px;align-items:center}
+.who .av{width:36px;height:36px;font-size:12px}
+.who b{display:block;font-size:13.5px}
+.who small{color:var(--ink3);font-size:11.5px}
+.sm{font-size:11.5px;color:var(--ink3)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.st.good{background:#e8f6ee;color:var(--good)}.st.warn{background:#fff3df;color:#a86800}.st.bad{background:var(--red-soft);color:var(--red)}.st.na{background:#f1f1f3;color:var(--na)}
+.tbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700}
+.tbtn:hover{border-color:var(--ink)}
+
+/* loading / notice */
+.steps{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:22px;flex-wrap:wrap}
+.steps li{display:flex;gap:8px;align-items:center;color:var(--ink3);font-size:12.5px}
+.steps li.done{color:var(--ink)}
+.steps .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.steps li.done .dot{background:var(--red);border-color:var(--red)}
+.steps li.run .dot{border-color:var(--red);border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.notice{background:#fffaf0;border:1px solid #f1e0b8;color:#7a5600;padding:12px 14px;border-radius:9px;font-size:12.5px;margin-top:12px}
+.empty{text-align:center;padding:40px 0;color:var(--ink3)}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:9px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,monospace;resize:vertical;outline:0}
+textarea:focus,.numin:focus{border-color:var(--ink)}
+.numin{width:120px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;outline:0;margin-left:8px}
+.vbars{display:flex;align-items:flex-end;gap:8px;height:160px;border-bottom:1px solid var(--line);margin-top:10px}
+.vbars .c{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.vbars .c i{display:block;width:100%;max-width:30px;background:var(--red);border-radius:4px 4px 0 0;min-height:2px}
+.vbars .c:hover i{background:var(--red-deep)}
+.vl{display:flex;gap:8px;font-size:10.5px;color:var(--ink3);margin-top:5px}
+.vl span{flex:1;text-align:center}
+.tip{position:fixed;pointer-events:none;background:#111;color:#fff;font-size:12px;padding:7px 10px;border-radius:7px;z-index:60;display:none;line-height:1.45;max-width:260px}
+footer{color:var(--ink3);font-size:11.5px;padding:34px 0 40px;margin-top:30px;border-top:1px solid var(--line)}
+footer ul{margin:6px 0 10px;padding-left:16px;columns:2}
+footer a{color:var(--ink2)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:8px;font-size:12.5px;display:none;z-index:70}
+.mi span:not(.cnt){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="blob">M</div><b>Admin</b></div>
+  <div class="sbox"><span data-i="sideSearch"></span><span>⌘K</span></div>
+  <h4 data-i="sideTitle"></h4>
+  <div class="grp">
+    <div class="gl" data-i="sideG1"></div>
+    <button class="mi on" data-go="basic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="mAccount"></span></button>
+    <button class="mi" data-go="channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i="mChannels"></span><span class="cnt">4</span></button>
+    <button class="mi" data-go="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="mPosts"></span></button>
+    <button class="mi" data-go="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i="mBiz"></span></button>
+    <button class="mi" data-go="refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-i="mRefs"></span><span class="cnt">16</span></button>
+  </div>
+  <div class="grp">
+    <div class="gl" data-i="sideG2"></div>
+    <button class="mi" data-go="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="mSrc"></span></button>
+  </div>
+  <div class="foot"><b>Lotte World Busan</b><span data-i="sideFoot"></span></div>
+</aside>
+
+<div>
+  <div class="top">
+    <div class="nav"><span data-i="n1"></span><span data-i="n2"></span><span class="on" data-i="n3"></span><span data-i="n4"></span></div>
+    <div class="tr">
+      <span class="pill"><span data-i="snapLbl"></span> <b id="snapTop"></b></span>
+      <div class="lang"><button data-l="ko">한국어</button><button data-l="zh">中文</button></div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="ph">
+      <h1 data-i="pageTitle"></h1>
+      <div class="crumb"><span data-i="c1"></span>›<b data-i="c2"></b>
+        <button class="obtn" id="copyLink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="copy"></span></button>
+      </div>
+    </div>
+
+    <!-- search -->
+    <div class="card">
+      <form class="search" id="form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="url" autocomplete="off">
+        <button class="rbtn" type="submit"><span data-i="analyze"></span></button>
+      </form>
+      <div class="frow"><span class="fl" data-i="fChannel"></span><div id="pfChips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <div class="frow"><span class="fl" data-i="fAccount"></span><div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <div id="loading" style="display:none;margin-top:14px;border-top:1px solid var(--line2);padding-top:14px">
+        <div style="font-weight:700;font-size:13px" id="loadTitle"></div>
+        <ul class="steps" id="steps"></ul>
+      </div>
+    </div>
+
+    <!-- profile -->
+    <div class="prof sec" id="profWrap">
+      <div class="card">
+        <div class="pc" id="pc"></div>
+        <div class="pbtns" id="pbtns"></div>
+      </div>
+      <div class="card intro" id="intro"></div>
+    </div>
+
+    <div class="ptabs" id="ptabs"></div>
+    <div class="stabs" id="stabs">
+      <button data-p="basic" class="on" data-i="t1"></button>
+      <button data-p="channels" data-i="t2"></button>
+      <button data-p="posts" data-i="t3"></button>
+      <button data-p="biz" data-i="t4"></button>
+      <button data-p="refs" data-i="t5"></button>
+    </div>
+
+    <!-- BASIC -->
+    <div class="pane on" id="p-basic">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secCore"></h2><small data-i="secCoreSub"></small></div>
+        <div class="g g4" id="kpis"></div>
+        <div class="in" style="margin-top:12px">
+          <div class="sh" style="margin-bottom:8px"><h2 style="font-size:14px" data-i="cmpTitle"></h2>
+            <div class="r lg"><span><i style="background:var(--red)"></i><span data-i="lgThis"></span></span><span><i style="background:var(--gray)"></i>Everland</span></div></div>
+          <div id="cmp"></div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secHealth"></h2><small data-i="secHealthSub"></small></div>
+        <div class="g g2">
+          <div class="in"><div class="score"><div class="ring" id="ring"></div><div style="flex:1" id="dims"></div></div></div>
+          <div class="in"><div style="font-weight:800;font-size:14px;margin-bottom:4px" data-i="secDiag"></div><ul class="find" id="diag"></ul></div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secBench"></h2><small data-i="secBenchSub"></small></div>
+        <div class="g g2">
+          <div class="in"><div style="font-weight:800;font-size:13px;margin-bottom:6px" data-i="bF"></div><div id="benchF"></div></div>
+          <div class="in"><div style="font-weight:800;font-size:13px;margin-bottom:6px" data-i="bP"></div><div id="benchP"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANNELS -->
+    <div class="pane" id="p-channels">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secOverview"></h2><small data-i="overviewSub"></small></div>
+        <div class="g g3" id="ovKpis"></div>
+        <div class="tw" style="margin-top:14px"><table id="ovTable"></table></div>
+        <div class="hint" style="margin-top:10px" data-i="tableNote"></div>
+      </div>
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secKey"></h2></div>
+        <ul class="find" id="keyFind"></ul>
+      </div>
+    </div>
+
+    <!-- POSTS -->
+    <div class="pane" id="p-posts">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secImport"></h2><small data-i="importSub"></small></div>
+        <div class="g g2">
+          <div class="in">
+            <div class="hint" style="color:var(--ink2);margin-bottom:12px" data-i="importHow"></div>
+            <label style="font-size:12.5px;display:block;margin-bottom:10px"><span data-i="followers"></span><input id="impF" class="numin" type="number" value="60000"></label>
+            <textarea id="impData" placeholder="2026-11-15,1200,34,reel&#10;2026-11-12,640,12,photo&#10;2026-11-09,880,21,carousel"></textarea>
+            <div style="display:flex;gap:8px;margin-top:10px"><button class="rbtn" id="impRun" data-i="impRun"></button><button class="obtn" id="impClear" data-i="impClear"></button></div>
+          </div>
+          <div class="in" id="impOut"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFS -->
+    <div class="pane" id="p-refs">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secRefs"></h2><small data-i="refsSub"></small></div>
+        <div class="g g3" id="refKpis"></div>
+        <div class="frow" style="margin-top:16px"><span class="fl" data-i="thC"></span><div id="refChips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      </div>
+      <div class="card sec" id="accWrap">
+        <div class="sh"><h2 data-i="accTitle"></h2><small data-i="accSub"></small></div>
+        <div class="tw"><table id="accTable"></table></div>
+      </div>
+      <div class="card sec" id="postWrap">
+        <div class="sh"><h2 data-i="postTitle"></h2><small data-i="postSub"></small></div>
+        <div class="tw"><table id="postTable"></table></div>
+      </div>
+      <div class="card sec">
+        <div class="sh"><h2 data-i="insTitle"></h2></div>
+        <ul class="find" id="refIns"></ul>
+        <div class="hint" style="margin-top:12px" data-i="refNote"></div>
+      </div>
+    </div>
+
+    <!-- BIZ -->
+    <div class="pane" id="p-biz">
+      <div class="card sec">
+        <div class="sh"><h2 data-i="secBiz"></h2><small data-i="bizSub"></small></div>
+        <ul class="find" id="bizFind"></ul>
+      </div>
+    </div>
+
+    <footer id="src">
+      <b style="color:var(--ink)" data-i="srcTitle"></b>
+      <ul id="sources"></ul>
+      <div data-i="method"></div>
+      <div style="margin-top:14px">Copyright © 2026 M. All Rights Reserved.</div>
+    </footer>
+  </main>
+</div>
+</div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* 账号快照数据 + 中韩文案 · 수집일 2026-11-21 */
+const SNAP = "2026-11-21";
+const BENCH = {key:"instagram:witheverland", name:"Everland (@witheverland)", followers:908000, posts:5988};
+
+/* ---------- verified public snapshot (collected 2026-11-21 from public profile pages, logged-out) ---------- */
+const DB = {
+  "instagram:lotteworldbusan":{
+    platform:"instagram", handle:"lotteworldbusan", name:"롯데월드 부산 공식 인스타그램",
+    bio:"🍁 메이플스토리 in 롯데월드 부산 🍄 2026.8.29 ~ 11.22\n🎆 11월 매주 토요일 불꽃놀이 with GLorryLights",
+    followers:60000, following:6, posts:905, since:"2022-03", lastPost:null, lastReact:null,
+    url:"https://www.instagram.com/lotteworldbusan/"
+  },
+  "instagram:lottewaterpark":{
+    platform:"instagram", handle:"lottewaterpark", name:"롯데워터파크 공식 인스타그램",
+    bio:"🌊 신나는 물의 세계 #롯데워터파크\n🛟 실내워터파크 주말/공휴일 운영 10시~17시",
+    followers:44000, following:22, posts:815, since:null, lastPost:null, lastReact:null,
+    url:"https://www.instagram.com/lottewaterpark/"
+  },
+  "facebook:lotteworldbusan":{
+    platform:"facebook", handle:"lotteworldbusan", name:"롯데월드 어드벤처 부산",
+    bio:"롯데월드 어드벤처 부산 공식 페이스북\n꿈이 현실이 되는 마법의 순간🎠",
+    followers:1285, following:0, posts:null, since:null, lastPost:"2026-11-13", lastReact:1,
+    url:"https://www.facebook.com/lotteworldbusan"
+  },
+  "facebook:lottewaterpark":{
+    platform:"facebook", handle:"lottewaterpark", name:"롯데워터파크",
+    bio:"롯데워터파크 공식 페이스북\n신나는 물의 세계, 롯데워터파크 입니다!",
+    followers:170000, following:4, posts:null, since:null, lastPost:"2026-08-21", lastReact:2, lastShare:1,
+    url:"https://www.facebook.com/lottewaterpark"
+  },
+  "instagram:witheverland":{
+    platform:"instagram", handle:"witheverland", name:"에버랜드(withEverland)",
+    bio:"Blood City Zero : Hell Gate에서 살아남기☠️", followers:908000, following:93, posts:5988, since:null, lastPost:null, lastReact:null,
+    url:"https://www.instagram.com/witheverland/", isBench:true
+  }
+};
+
+/* ---------- i18n ---------- */
+const T = {
+ zh:{
+  tagline:"账号诊断", heroTitle:"输入账号链接，一键诊断 SNS 运营现状",
+  heroSub:"支持 Instagram / Facebook 公开主页。自动识别平台，输出账号概况、健康分、问题诊断与竞品对标。",
+  analyze:"开始分析", quick:"快速体验：",
+  secProfile:"账号概况", secScore:"账号健康分", scoreSub:"0–100，仅基于可验证数据计算",
+  secDiag:"诊断结论", secBench:"竞品对标 · 粉丝规模", benchSub:"同类型主题乐园官方账号",
+  lgTarget:"当前账号", lgBench:"对标账号",
+  secOverview:"整体现状 · 乐天世界釜山 SNS 矩阵", overviewSub:"4 个官方渠道合并视图（点击“查看分析”可单独分析）",
+  tableNote:"“—” 表示该指标需登录或接入官方 API 才能获取；本页不对缺失数据做估算。",
+  secKey:"核心发现", secBiz:"经营背景（媒体报道）",
+  secImport:"帖子级数据分析", importSub:"互动率 · 内容类型 · 发帖节奏",
+  importHow:"Instagram 帖子点赞/评论需登录可见。将最近帖子数据按行粘贴（日期,点赞,评论,类型），即可计算互动率与内容表现。类型可填 reel / photo / carousel。",
+  followers:"粉丝数", impRun:"计算", impClear:"清空", impEmpty:"粘贴数据后点击“计算”，这里会显示互动率、各类型表现和每条帖子的柱状图。",
+  srcTitle:"数据来源", method:"健康分方法：规模（相对 100 万粉丝的对数刻度）、活跃度（距最近一次发帖天数）、互动率（最近帖子互动数 ÷ 粉丝数，1% 为满分）、关系经营（关注数/互动意愿）。无法验证的维度标记为“待接入”，不计入总分。",
+  steps:["识别平台与账号","读取公开主页数据","计算健康分","生成诊断与对标"], loading:"正在分析",
+  notFound:"该账号尚未收录在本次快照中。正式版将通过官方 API（Instagram Graph API / Meta Pages API）实时抓取；目前可在下方“帖子级数据分析”手动导入数据。",
+  badUrl:"请输入 Instagram 或 Facebook 主页链接，例如 https://www.instagram.com/lotteworldbusan",
+  kFollowers:"粉丝", kPosts:"帖子总数", kFollowing:"关注", kLast:"最近更新", kER:"最近帖子互动率",
+  pending:"待接入", needLogin:"需登录/API", days:"天前", perMonth:"条/月（开业至今）",
+  verified:"已验证 · 公开数据", snapAt:"数据快照：", since:"开设于",
+  dScale:"规模", dActive:"活跃度", dEng:"互动率", dRel:"关系经营",
+  grade:{A:"优秀",B:"良好",C:"待提升",D:"需立即整改"},
+  thCh:"渠道", thF:"粉丝", thP:"帖子", thL:"最近更新", thE:"最近互动", thS:"状态",
+  stGood:"正常", stWarn:"偏弱", stBad:"停滞", stNa:"待核实",
+  ovTotal:"矩阵总粉丝", ovActive:"近 30 天有更新的渠道", ovGap:"与 Everland IG 粉丝差距",
+  ovTotalD:"4 个官方渠道合计（未去重）", ovActiveD:"可验证的渠道中", ovGapD:"乐天世界釜山 IG vs Everland IG",
+ },
+ ko:{
+  tagline:"계정 진단", heroTitle:"계정 링크만 입력하면, SNS 운영 현황을 바로 진단",
+  heroSub:"Instagram / Facebook 공개 계정 지원. 플랫폼 자동 인식 후 계정 개요, 건강 점수, 문제 진단, 경쟁사 비교를 제공합니다.",
+  analyze:"분석하기", quick:"바로 보기:",
+  secProfile:"계정 개요", secScore:"계정 건강 점수", scoreSub:"0–100, 검증 가능한 데이터만 반영",
+  secDiag:"진단 결과", secBench:"경쟁사 비교 · 팔로워 규모", benchSub:"테마파크 공식 계정 기준",
+  lgTarget:"분석 계정", lgBench:"비교 계정",
+  secOverview:"종합 현황 · 롯데월드 부산 SNS 채널", overviewSub:"공식 채널 4개 통합 보기 (‘분석 보기’로 개별 분석)",
+  tableNote:"“—”는 로그인 또는 공식 API 연동이 필요한 지표입니다. 본 페이지는 누락 데이터를 추정하지 않습니다.",
+  secKey:"핵심 발견", secBiz:"사업 배경 (언론 보도)",
+  secImport:"게시물 단위 분석", importSub:"참여율 · 콘텐츠 유형 · 업로드 주기",
+  importHow:"Instagram 게시물의 좋아요/댓글은 로그인 후 확인 가능합니다. 최근 게시물 데이터를 한 줄씩 붙여넣으면(날짜,좋아요,댓글,유형) 참여율과 콘텐츠 성과를 계산합니다. 유형: reel / photo / carousel.",
+  followers:"팔로워 수", impRun:"계산", impClear:"지우기", impEmpty:"데이터를 붙여넣고 ‘계산’을 누르면 참여율, 유형별 성과, 게시물별 차트가 표시됩니다.",
+  srcTitle:"데이터 출처", method:"건강 점수 산식: 규모(100만 팔로워 기준 로그 스케일), 활성도(마지막 게시물 이후 경과일), 참여율(최근 게시물 반응 수 ÷ 팔로워, 1% = 만점), 관계 관리(팔로잉/소통 의지). 검증할 수 없는 항목은 ‘연동 필요’로 표시하고 총점에서 제외합니다.",
+  steps:["플랫폼·계정 인식","공개 프로필 데이터 수집","건강 점수 계산","진단 및 비교 생성"], loading:"분석 중",
+  notFound:"이 계정은 이번 스냅샷에 포함되어 있지 않습니다. 정식 버전은 공식 API(Instagram Graph API / Meta Pages API)로 실시간 수집하며, 현재는 아래 ‘게시물 단위 분석’에서 직접 데이터를 입력할 수 있습니다.",
+  badUrl:"Instagram 또는 Facebook 계정 링크를 입력하세요. 예: https://www.instagram.com/lotteworldbusan",
+  kFollowers:"팔로워", kPosts:"총 게시물", kFollowing:"팔로잉", kLast:"최근 업데이트", kER:"최근 게시물 참여율",
+  pending:"연동 필요", needLogin:"로그인/API 필요", days:"일 전", perMonth:"건/월 (개장 이후)",
+  verified:"검증됨 · 공개 데이터", snapAt:"데이터 기준일: ", since:"개설",
+  dScale:"규모", dActive:"활성도", dEng:"참여율", dRel:"관계 관리",
+  grade:{A:"우수",B:"양호",C:"개선 필요",D:"즉시 개선 필요"},
+  thCh:"채널", thF:"팔로워", thP:"게시물", thL:"최근 업데이트", thE:"최근 반응", thS:"상태",
+  stGood:"정상", stWarn:"약함", stBad:"정체", stNa:"확인 필요",
+  ovTotal:"채널 합계 팔로워", ovActive:"최근 30일 업데이트 채널", ovGap:"에버랜드 IG 대비 격차",
+  ovTotalD:"공식 채널 4개 합계 (중복 미제거)", ovActiveD:"검증 가능한 채널 중", ovGapD:"롯데월드 부산 IG vs 에버랜드 IG",
+ }
+};
+
+/* diagnosis per account (bilingual) */
+const DIAG = {
+ "instagram:lotteworldbusan":[
+  ["good",{zh:"主力渠道：6 万粉丝、905 条帖子，按 2022 年开业计算约每月 16 条，更新量本身不低。",ko:"핵심 채널: 팔로워 6만, 게시물 905건. 2022년 개장 기준 월 약 16건으로 업로드 양 자체는 적지 않음."}],
+  ["bad",{zh:"规模差距大：粉丝仅为 Everland 官方 IG（90.8 万）的约 6.6%，帖子数约为其 15%。",ko:"규모 격차: 팔로워가 에버랜드 공식 IG(90.8만)의 약 6.6%, 게시물 수는 약 15% 수준."}],
+  ["warn",{zh:"只关注 6 个账号，几乎没有与 KOL、合作品牌、游客 UGC 的互关/互动，社区经营偏弱。",ko:"팔로잉 6개로 인플루언서·제휴 브랜드·방문객 UGC와의 교류가 거의 없어 커뮤니티 운영이 약함."}],
+  ["warn",{zh:"简介以活动通知为主（枫之谷联名至 11/22、周六烟花），缺少“为什么来釜山乐天世界”的长期定位。",ko:"프로필이 이벤트 공지 위주(메이플스토리 ~11/22, 토요일 불꽃놀이)로, ‘왜 롯데월드 부산인가’에 대한 장기 포지셔닝이 부족."}],
+  ["op",{zh:"机会：联名 IP 结束后的 11 月底–12 月为空窗期，可提前布局冬季/圣诞内容与短视频（Reels）。",ko:"기회: IP 협업 종료 후 11월 말~12월 공백기를 겨울·크리스마스 콘텐츠와 릴스로 선점 가능."}],
+ ],
+ "instagram:lottewaterpark":[
+  ["good",{zh:"4.4 万粉丝、815 条帖子，有一定内容积累。",ko:"팔로워 4.4만, 게시물 815건으로 일정한 콘텐츠 자산 보유."}],
+  ["warn",{zh:"室内水乐园仅周末/节假日营业（简介显示），淡季内容需求和曝光会自然下降。",ko:"실내 워터파크가 주말/공휴일에만 운영(프로필 기준)되어 비수기 콘텐츠·노출이 자연 감소."}],
+  ["warn",{zh:"该账号对应金海乐天水上乐园，与釜山乐天世界的联动（套票、交叉导流）在主页上看不到。",ko:"김해 롯데워터파크 계정으로, 롯데월드 부산과의 연계(패키지·상호 유입)가 프로필에서 보이지 않음."}],
+  ["op",{zh:"机会：冬季室内温水/桑拿场景内容 + 与乐天世界釜山的“一日双园”路线内容。",ko:"기회: 겨울 실내 온수 콘텐츠 + 롯데월드 부산과 ‘하루 두 곳’ 코스 콘텐츠."}],
+ ],
+ "facebook:lotteworldbusan":[
+  ["bad",{zh:"粉丝仅 1,285，最近一条帖子（11/13）仅 1 个心情回应，渠道实际触达几乎为零。",ko:"팔로워 1,285명, 최근 게시물(11/13) 반응 1개로 실질 도달이 거의 없음."}],
+  ["warn",{zh:"仍在更新（近 30 天内有帖），但内容与 IG 基本同步搬运，没有针对 FB 用户（家长、海外游客）的差异化。",ko:"업데이트는 진행 중(최근 30일 내 게시)이나 IG 콘텐츠를 그대로 옮기는 수준으로, FB 이용자(부모층·해외 관광객) 맞춤 차별화 부족."}],
+  ["op",{zh:"建议：转为广告投放与海外游客（日本/台湾/东南亚）专用渠道，或与乐天世界总账号整合。",ko:"제안: 광고 집행·해외 관광객(일본/대만/동남아) 전용 채널로 전환하거나 롯데월드 통합 계정과 일원화."}],
+ ],
+ "facebook:lottewaterpark":[
+  ["bad",{zh:"17 万粉丝的大资产处于停滞：最近一条帖子为 8/21，已约 3 个月未更新。",ko:"팔로워 17만의 큰 자산이 정체: 마지막 게시물 8/21, 약 3개월간 미업데이트."}],
+  ["bad",{zh:"最近一条帖子仅 2 个心情、1 次分享，互动率约 0.001%，粉丝大多已不活跃。",ko:"최근 게시물 반응 2개, 공유 1회로 참여율 약 0.001% — 팔로워 대부분이 비활성 상태."}],
+  ["op",{zh:"机会：粉丝基数是矩阵中最大的，激活成本低于重新拉新——可用于冬季室内水乐园 + 乐天世界釜山联票推广。",ko:"기회: 채널 중 팔로워 기반이 가장 커, 신규 확보보다 재활성화 비용이 낮음 — 겨울 실내 워터파크 + 롯데월드 부산 결합권 홍보에 활용."}],
+ ],
+ "instagram:witheverland":[
+  ["good",{zh:"对标账号：90.8 万粉丝、5,988 条帖子，以世界观叙事和员工日常等“软内容”带动增长。",ko:"벤치마크 계정: 팔로워 90.8만, 게시물 5,988건. 세계관 스토리텔링과 직원 일상 등 ‘소프트 콘텐츠’로 성장."}],
+  ["op",{zh:"可借鉴：IG + YouTube 多渠道联动，短视频与长内容互相导流。",ko:"참고 포인트: IG + 유튜브 멀티채널 연계, 숏폼과 롱폼의 상호 유입."}],
+ ]
+};
+
+const KEY = [
+ ["bad",{zh:"渠道冷热不均：Facebook 水乐园 17 万粉丝但已停更约 3 个月；Facebook 乐天世界釜山仍在更新但只有 1,285 粉丝。",ko:"채널 온도차: FB 워터파크는 팔로워 17만이지만 약 3개월째 정체, FB 롯데월드 부산은 업데이트 중이나 팔로워 1,285명."}],
+ ["bad",{zh:"主力 IG 与头部竞品差距明显：6 万 vs Everland 90.8 万（约 15 倍）。",ko:"메인 IG와 선두 경쟁사의 격차가 큼: 6만 vs 에버랜드 90.8만 (약 15배)."}],
+ ["warn",{zh:"内容依赖短期活动/IP 联名，账号缺少持续的人设与世界观。",ko:"단기 이벤트·IP 협업 의존도가 높고, 지속적인 캐릭터·세계관이 부족."}],
+ ["op",{zh:"最快见效的抓手：①激活 FB 水乐园存量粉丝 ②IG 转向 Reels + UGC ③乐天世界 × 水乐园跨账号导流。",ko:"가장 빠른 개선 포인트: ① FB 워터파크 기존 팔로워 재활성화 ② IG 릴스·UGC 중심 전환 ③ 롯데월드 × 워터파크 교차 유입."}],
+];
+const BIZ = [
+ ["warn",{zh:"KNN（2026.10）：釜山乐天世界开业后一直因规模小、游乐设施不足被认为未发挥应有作用，现正通过扩充设施寻求反转。",ko:"KNN(2026.10): 롯데월드 부산은 작은 규모와 부족한 놀이시설로 개장 이후 제 역할을 못한다는 지적을 받아왔으며, 시설 확충으로 반전을 꾀하는 중."},"https://news.knn.co.kr/news/article/192959"],
+ ["warn",{zh:"Economist Korea（2026.10）：主题乐园普遍面临游客减少，各家通过新内容和 IP 应对。",ko:"이코노미스트(2026.10): 테마파크 방문객 감소에 각사가 콘텐츠·IP 강화로 대응."},"https://economist.co.kr/article/view/ecn202610280030"],
+ ["op",{zh:"同期动东釜山（奥西利亚观光园区）国内外游客明显增加——客源在，转化不足，正是营销可以发力的地方。",ko:"같은 시기 동부산(오시리아관광단지) 국내외 관광객은 크게 증가 — 수요는 있으나 전환이 부족, 마케팅이 개입할 지점."},"https://news.knn.co.kr/news/article/192959"],
+ ["good",{zh:"Everland 官方 YouTube 订阅突破 200 万，依靠世界观叙事 + 多渠道运营，可作为对标模型。",ko:"에버랜드 공식 유튜브 구독자 200만 돌파, 세계관 스토리텔링 + 멀티채널 운영 — 벤치마크 모델."},"https://www.wikitree.co.kr/articles/1169391"],
+];
+</script>
+<script>
+/* ================= Multi-platform benchmark references (collected 2026-11-21, public pages, logged-out) ================= */
+Object.assign(DB,{
+  "instagram:happylotteworld":{platform:"instagram",handle:"happylotteworld",name:"롯데월드 (서울)",bio:"올겨울, 롯데월드에 찾아온 쿠키-크리스마스🎄\n롯데월드X쿠키런 Sweet Winter Adventure ❄26.11.21~27.3.1❄",followers:417000,following:10,posts:2881,lastPost:null,lastReact:null,url:"https://www.instagram.com/happylotteworld/",isBench:true},
+  "instagram:gyeongjuworld_official":{platform:"instagram",handle:"gyeongjuworld_official",name:"경주월드 (Gyeongju World)",bio:"#경주월드 #캘리포니아비치 #스노우파크 공식 페이지\n꿈, 사랑, 행복의 경주월드 🧡",followers:40000,following:17,posts:3775,lastPost:null,lastReact:null,url:"https://www.instagram.com/gyeongjuworld_official/",isBench:true},
+  "instagram:skylinelugekorea":{platform:"instagram",handle:"skylinelugekorea",name:"Skyline Luge Korea (통영·부산)",bio:"국내 최초 뉴질랜드 대표 액티비티 루지!\n티켓 예약 및 문의하기 👇🏻",followers:18000,following:6,posts:317,lastPost:null,lastReact:null,url:"https://www.instagram.com/skylinelugekorea/",isBench:true},
+  "instagram:busanxthesky":{platform:"instagram",handle:"busanxthesky",name:"부산엑스더스카이 전망대 100F",bio:"부산 가장 높은 곳에서 보내는 하루,\n하늘과 가장 가까운 시간🌤",followers:11000,following:4,posts:445,lastPost:null,lastReact:null,url:"https://www.instagram.com/busanxthesky/",isBench:true},
+  "instagram:universal_studios_japan":{platform:"instagram",handle:"universal_studios_japan",name:"ユニバーサル・スタジオ・ジャパン USJ",bio:"ユニバーサル・スタジオ・ジャパン公式アカウント✨\nパークで撮った写真は #USJ を付けて投稿してね！",followers:1000000,following:4,posts:1322,lastPost:null,lastReact:null,url:"https://www.instagram.com/universal_studios_japan/",isBench:true}
+});
+Object.assign(DIAG,{
+  "instagram:happylotteworld":[["good",{ko:"같은 롯데월드 브랜드의 서울 계정: 팔로워 41.7만(부산의 약 7배), 게시물 2,881건.",zh:"同品牌首尔乐天世界：41.7 万粉丝（约为釜山的 7 倍），2,881 条帖子。"}],["op",{ko:"11/21부터 쿠키런 겨울 IP 협업 시작 — 부산은 메이플스토리 종료(11/22) 직후 공백. 서울 IP를 부산으로 연계하는 교차 운영 여지.",zh:"11/21 起首尔开启 Cookie Run 冬季联名，而釜山枫之谷联名 11/22 结束、出现空窗——可考虑跨园区 IP 联动。"}]],
+  "instagram:gyeongjuworld_official":[["good",{ko:"팔로워 4만, 게시물 3,775건 — 규모는 비슷하지만 업로드량은 부산 롯데월드의 약 4배.",zh:"4 万粉丝、3,775 条帖子——规模相近，但发帖量约为釜山乐天世界的 4 倍。"}],["good",{ko:"10/21 ‘롤러코스터 TOP5’ 게시물: 좋아요 183, 댓글 9 (팔로워 대비 약 0.48%). ‘국내 최다 롤러코스터’처럼 한 줄 포지셔닝이 명확.",zh:"10/21「过山车 TOP5」帖子：183 赞、9 评论（约占粉丝 0.48%）。「韩国过山车最多」的一句话定位非常清晰。"}]],
+  "instagram:skylinelugekorea":[["good",{ko:"부산 오시리아 인근 경쟁 액티비티. 팔로워 1.8만, 게시물 317건으로 적은 업로드로 운영.",zh:"奥西利亚附近的竞争型体验项目。1.8 万粉丝、317 条帖子，发帖量少。"}],["op",{ko:"중국 더우인 ‘부산 패스’ 브이로그에 루지·캡슐열차·롯데월드가 함께 등장 — 경쟁이자 동선 파트너.",zh:"抖音「釜山 Pass」vlog 中 luge、胶囊小火车与乐天世界同框出现——既是竞品也是动线伙伴。"}]],
+  "instagram:busanxthesky":[["good",{ko:"부산 관광 시설 중 소형 계정: 팔로워 1.1만, 게시물 445건.",zh:"釜山观光设施中的小型账号：1.1 万粉丝、445 条帖子。"}]],
+  "instagram:universal_studios_japan":[["good",{ko:"일본 대표 테마파크 IG: 팔로워 100만, 게시물 1,322건. 프로필에서 #USJ 해시태그 UGC 참여를 직접 유도.",zh:"日本头部乐园 IG：100 万粉丝、1,322 条帖子。主页直接引导用户用 #USJ 发布 UGC。"}]]
+});
+
+const CTRY={kr:{ko:"🇰🇷 한국",zh:"🇰🇷 韩国"},cn:{ko:"🇨🇳 중국",zh:"🇨🇳 中国"},jp:{ko:"🇯🇵 일본",zh:"🇯🇵 日本"}};
+const PF={instagram:["IG","#d62976"],facebook:["FB","#1877f2"],x:["X","#111"],tiktok:["TikTok","#111"],bereal:["BeReal","#111"],douyin:["抖音","#161823"],xhs:["小红书","#ff2442"]};
+const pfBadge=p=>`<span class="pf" style="background:${PF[p][1]}">${PF[p][0]}</span>`;
+
+/* account-level references. eng = avg interactions/post on recent posts shown on the public page */
+const REF_ACC=[
+ {c:"kr",p:"instagram",h:"lotteworldbusan",n:{ko:"롯데월드 부산 (분석 대상)",zh:"釜山乐天世界（分析对象）"},f:60000,posts:905,self:true,u:"https://www.instagram.com/lotteworldbusan/"},
+ {c:"kr",p:"instagram",h:"witheverland",n:{ko:"에버랜드",zh:"爱宝乐园 Everland"},f:908000,posts:5988,u:"https://www.instagram.com/witheverland"},
+ {c:"kr",p:"instagram",h:"happylotteworld",n:{ko:"롯데월드 (서울)",zh:"首尔乐天世界"},f:417000,posts:2881,u:"https://www.instagram.com/happylotteworld/"},
+ {c:"kr",p:"instagram",h:"gyeongjuworld_official",n:{ko:"경주월드",zh:"庆州世界"},f:40000,posts:3775,eng:{ko:"샘플 1건 192 반응 (0.48%)",zh:"样本 1 条 192 互动（0.48%）"},er:0.48,u:"https://www.instagram.com/p/DeyZB5hIlO5/"},
+ {c:"kr",p:"instagram",h:"skylinelugekorea",n:{ko:"스카이라인 루지",zh:"Skyline Luge 韩国"},f:18000,posts:317,u:"https://www.instagram.com/skylinelugekorea/"},
+ {c:"kr",p:"instagram",h:"busanxthesky",n:{ko:"부산엑스더스카이",zh:"釜山 X the Sky"},f:11000,posts:445,u:"https://www.instagram.com/busanxthesky/"},
+ {c:"jp",p:"x",h:"TDR_PR",n:{ko:"도쿄 디즈니 리조트 PR",zh:"东京迪士尼度假区 PR"},f:3566000,posts:7475,eng:{ko:"최근 5건 평균 좋아요 8,778 · 리포스트 1,188 · 조회 30.2만",zh:"近 5 条平均 8,778 赞 · 1,188 转发 · 30.2 万浏览"},er:0.28,u:"https://x.com/tdr_pr"},
+ {c:"jp",p:"x",h:"USJ_Official",n:{ko:"유니버설 스튜디오 재팬",zh:"日本环球影城"},f:2219000,posts:173000,eng:{ko:"최근 5건 평균 좋아요 1,679 · 리포스트 384 · 조회 10.2만",zh:"近 5 条平均 1,679 赞 · 384 转发 · 10.2 万浏览"},er:0.094,u:"https://x.com/usj_official"},
+ {c:"jp",p:"instagram",h:"universal_studios_japan",n:{ko:"유니버설 스튜디오 재팬",zh:"日本环球影城"},f:1000000,posts:1322,u:"https://www.instagram.com/universal_studios_japan"},
+ {c:"jp",p:"tiktok",h:"yomiuriland_com",n:{ko:"요미우리 랜드",zh:"读卖乐园"},f:39300,posts:null,eng:{ko:"누적 좋아요 180만 · 최근 16개 영상 조회 중앙값 1.9만 (최고 69.4만)",zh:"累计获赞 180 万 · 近 16 条视频播放中位数 1.9 万（最高 69.4 万）"},u:"https://www.tiktok.com/@yomiuriland_com"},
+ {c:"jp",p:"bereal",h:"yomiuriland",n:{ko:"요미우리 랜드",zh:"读卖乐园"},f:6434,posts:172,eng:{ko:"2025년 개설 후 BeReal 172건 — Z세대 신규 채널 실험",zh:"2025 年开设至今 172 条 BeReal——面向 Z 世代的新渠道试水"},u:"https://bere.al/yomiuriland"},
+];
+/* content-level references (China) */
+const REF_POST=[
+ {p:"douyin",kind:"ugc",t:{ko:"부산 롯데월드 불꽃놀이 후기",zh:"釜山乐天乐园的烟花竟然这么美！"},who:"我是小鲸鱼",cf:1922,d:"2026-09-13",l:9582,cm:273,sv:570,sh:3710,park:"busan",u:"https://v.douyin.com/dIDCy6rpa7Y/"},
+ {p:"douyin",kind:"ugc",t:{ko:"부산 놀이공원 이미지 노트 (이미지 14장)",zh:"🏰釜山游乐园我不会放过你的…（图文 14 张）"},who:"Yeomun",cf:10000,d:"2025-09-11",l:2457,cm:202,sv:485,sh:1413,park:"busan",u:"https://v.douyin.com/hKqutzqRAzU/"},
+ {p:"douyin",kind:"ugc",t:{ko:"16시 입장, 8개 어트랙션 공략 — 롯데월드 이용 가이드",zh:"16 点入园怒刷 8 个项目——乐天世界怎么玩"},who:"阿福嘉德罗",cf:87,d:"2026-08-07",l:1837,cm:117,sv:1458,sh:1234,park:"lw",u:"https://v.douyin.com/PhUlFoDcYRs/"},
+ {p:"douyin",kind:"ugc",t:{ko:"부산 패스 24시간 여행 Day2 (루지·캡슐열차·롯데월드)",zh:"釜山 Pass 卡 24 小时攻略 Day2（luge·胶囊小火车·乐天世界）"},who:"长卿子",cf:61000,d:"2025-07-01",l:523,cm:34,sv:369,sh:347,park:"busan",u:"https://v.douyin.com/BSoYF1jpBHc/"},
+ {p:"douyin",kind:"ugc",t:{ko:"롯데월드 하루 교복 체험",zh:"韩国乐天世界一日女高体验卡"},who:"悲伤的小菜",cf:778000,d:"2026-04-28",l:13000,cm:406,sv:2009,sh:2900,park:"lw",u:"https://v.douyin.com/_tXPMB4obL0/"},
+ {p:"xhs",kind:"official",t:{ko:"팡터(方特) 공식: 가을방학 이벤트 안내",zh:"方特官方：拒绝人挤人！来方特才是秋假正确打开方式"},who:"方特主题乐园",cf:null,d:"2026-11-17",l:10,cm:2,sv:null,sh:null,park:"other",u:"https://www.rednote.com/discovery/item/6afc029a000000002a00d586"},
+];
+const REF_INS=[
+ ["op",{ko:"중국 소규모 크리에이터가 만든 롯데월드 부산 콘텐츠가 이미 터지고 있음: 팔로워 1,922명 계정의 불꽃놀이 영상이 좋아요 9,582·공유 3,710 (팔로워의 약 5배 반응). 수요는 있는데 공식 채널이 없음.",zh:"中国小博主自发产出的釜山乐天世界内容已经爆了：1,922 粉账号的烟花视频获 9,582 赞、3,710 分享（约为其粉丝数 5 倍）。需求存在，但官方没有接住。"}],
+ ["op",{ko:"‘공략형’ 콘텐츠는 저장률이 높음: 팔로워 87명 계정의 롯데월드 공략 영상이 저장 1,458회 (좋아요의 79%). 방문 계획 단계 유저 → 예약 전환과 직결.",zh:"「攻略型」内容收藏率极高：87 粉账号的乐天世界攻略获 1,458 收藏（为点赞的 79%）。这类用户处于出行规划期，直接关联购票转化。"}],
+ ["warn",{ko:"공식 계정 ≠ 성과: 팡터(方特) 공식 小红书 노트는 좋아요 10·댓글 2. 중국에서는 공식 계정보다 KOC·UGC 시딩이 효율적.",zh:"官方号 ≠ 效果：方特官方小红书笔记仅 10 赞、2 评论。在中国，KOC/UGC 种草比官方号更有效。"}],
+ ["good",{ko:"일본은 X가 핵심 채널: TDR 356.6만, USJ 221.9만 팔로워. USJ는 1.9만 계정을 팔로잉하며 적극 소통형으로 운영.",zh:"日本以 X 为核心渠道：TDR 356.6 万、USJ 221.9 万关注者。USJ 关注了 1.9 万个账号，采取积极互动的运营方式。"}],
+ ["good",{ko:"요미우리 랜드는 TikTok(3.9만)·BeReal(6,434)까지 운영 — 팔로워보다 영상 조회가 커서 (중앙값 1.9만, 최고 69.4만) 숏폼 알고리즘으로 도달 확장.",zh:"读卖乐园连 TikTok（3.9 万）和 BeReal（6,434）都在运营——播放量远超粉丝数（中位数 1.9 万，最高 69.4 万），依靠短视频算法扩大触达。"}],
+ ["op",{ko:"제안: 롯데월드 부산 = 中 抖音·小红书 KOC 시딩 + 日 X/TikTok 숏폼 + 韓 IG 릴스·UGC 해시태그 캠페인의 3국 채널 믹스.",zh:"提案：釜山乐天世界 = 中国抖音·小红书 KOC 种草 + 日本 X/TikTok 短视频 + 韩国 IG Reels·UGC 话题活动 的三国渠道组合。"}],
+];
+const T3={
+ ko:{mRefs:"멀티 플랫폼 벤치마크",t5:"벤치마크",secRefs:"멀티 플랫폼 벤치마크",refsSub:"한국 · 중국 · 일본 / IG · X · TikTok · BeReal · 抖音 · 小红书",
+   rK1:"수집 레퍼런스",rK2:"플랫폼",rK3:"국가",rK1d:"계정 10 · 콘텐츠 6",rK2d:"IG · X · TikTok · BeReal · 抖音 · 小红书",rK3d:"한국 · 중국 · 일본",
+   accTitle:"계정 벤치마크",accSub:"공개 프로필 기준 · 막대는 로그 스케일",thAcc:"계정",thC:"국가",thPf:"플랫폼",thFol:"팔로워",thPosts:"게시물",thVs:"부산 대비",thEng:"최근 반응",
+   postTitle:"중국 콘텐츠 레퍼런스",postSub:"抖音 · 小红书 게시물 단위 · 공개 페이지 기준",thPost:"콘텐츠",thWho:"크리에이터 (팔로워)",thL:"좋아요",thCm:"댓글",thSv:"저장",thSh:"공유",thRatio:"팔로워 대비 좋아요",
+   insTitle:"벤치마크 인사이트 → 롯데월드 부산 시사점",ugc:"UGC",offTag:"공식",parkBusan:"부산 롯데월드",parkLw:"롯데월드",fAll:"전체",refNote:"수치는 2026-11-21 비로그인 공개 페이지 기준이며, 게시물 반응은 페이지에 표시된 최근 게시물에서 계산했습니다. 抖音 크리에이터 팔로워 ‘1.0万’ 등은 표시값 그대로 반영.",
+   refFound:"벤치마크 탭에서 해당 계정을 표시했어요."},
+ zh:{mRefs:"多平台对标",t5:"对标",secRefs:"多平台对标",refsSub:"韩国 · 中国 · 日本 / IG · X · TikTok · BeReal · 抖音 · 小红书",
+   rK1:"收集样本",rK2:"平台",rK3:"国家",rK1d:"账号 10 · 内容 6",rK2d:"IG · X · TikTok · BeReal · 抖音 · 小红书",rK3d:"韩国 · 中国 · 日本",
+   accTitle:"账号对标",accSub:"基于公开主页 · 条形为对数刻度",thAcc:"账号",thC:"国家",thPf:"平台",thFol:"粉丝",thPosts:"帖子",thVs:"相对釜山",thEng:"近期互动",
+   postTitle:"中国内容样本",postSub:"抖音 · 小红书 单条内容 · 基于公开页面",thPost:"内容",thWho:"博主（粉丝）",thL:"点赞",thCm:"评论",thSv:"收藏",thSh:"分享",thRatio:"点赞 / 粉丝",
+   insTitle:"对标洞察 → 对釜山乐天世界的启示",ugc:"UGC",offTag:"官方",parkBusan:"釜山乐天世界",parkLw:"乐天世界",fAll:"全部",refNote:"数据为 2026-11-21 未登录状态下的公开页面数据，帖子互动按页面显示的近期帖子计算。抖音博主粉丝「1.0万」等按页面显示值录入。",
+   refFound:"已在对标页标出该账号。"}
+};
+Object.keys(T3).forEach(l=>Object.assign(T[l],T3[l]));
+let refC="all";
+function renderRefs(hl){
+  const L=lang;
+  $("#refKpis").innerHTML=[[t("rK1"),REF_ACC.length-1+REF_POST.length,t("rK1d")],[t("rK2"),6,t("rK2d")],[t("rK3"),3,t("rK3d")]]
+    .map(([k,v,d])=>`<div class="in kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  $("#refChips").innerHTML=[["all",t("fAll")],["kr",CTRY.kr[L]],["cn",CTRY.cn[L]],["jp",CTRY.jp[L]]].map(([k,l])=>`<button type="button" class="chip ${refC===k?"on":""}" data-c="${k}">${l}</button>`).join("");
+  $("#refChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{refC=b.dataset.c;renderRefs();});
+  const base=60000, maxLog=Math.log10(Math.max(...REF_ACC.map(a=>a.f)));
+  const acc=REF_ACC.filter(a=>refC==="all"||a.c===refC||a.self).sort((a,b)=>b.f-a.f);
+  $("#accWrap").style.display=refC==="cn"?"none":"";
+  $("#accTable").innerHTML=`<thead><tr><th>${t("thAcc")}</th><th>${t("thC")}</th><th style="min-width:230px">${t("thFol")}</th><th>${t("thPosts")}</th><th>${t("thVs")}</th><th>${t("thEng")}</th></tr></thead><tbody>`+
+   acc.map(a=>{const w=Math.log10(a.f)/maxLog*100, vs=a.f/base;
+    return `<tr id="ref-${a.p}-${a.h.toLowerCase()}" style="${a.self?"background:#fffafa":""}${hl===`${a.p}:${a.h.toLowerCase()}`?";outline:2px solid var(--red);outline-offset:-2px":""}"><td><div class="who"><div><b>${pfBadge(a.p)} <a href="${a.u}" target="_blank" rel="noopener" style="text-decoration:none">@${a.h}</a></b><small>${a.n[L]}</small></div></div></td>
+    <td class="sm" style="white-space:nowrap">${CTRY[a.c][L]}</td>
+    <td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:6px;background:var(--track);border-radius:3px"><i style="display:block;height:100%;width:${w}%;border-radius:3px;background:${a.self?"var(--red)":"var(--gray)"}"></i></div><b style="min-width:62px;text-align:right">${short(a.f)}</b></div></td>
+    <td>${a.posts==null?"—":fmt(a.posts)}</td>
+    <td>${a.self?`<span class="st na">${L==="zh"?"基准":"기준"}</span>`:`<b style="color:${vs>=1?"var(--ink)":"var(--good)"}">×${vs>=10?vs.toFixed(0):vs.toFixed(1)}</b>`}</td>
+    <td class="sm" style="max-width:280px">${a.eng?a.eng[L]:"—"}</td></tr>`;}).join("")+"</tbody>";
+  const posts=REF_POST.filter(()=>refC==="all"||refC==="cn");
+  $("#postWrap").style.display=posts.length?"":"none";
+  const maxR=Math.max(...REF_POST.filter(p=>p.cf).map(p=>Math.log10(1+p.l/p.cf*100)));
+  $("#postTable").innerHTML=`<thead><tr><th>${t("thPost")}</th><th>${t("thWho")}</th><th>${t("thL")}</th><th>${t("thCm")}</th><th>${t("thSv")}</th><th>${t("thSh")}</th><th style="min-width:170px">${t("thRatio")}</th></tr></thead><tbody>`+
+   posts.map(p=>{const r=p.cf?p.l/p.cf:null;
+    return `<tr id="ref-${p.u}"${hl===p.u?' style="outline:2px solid var(--red);outline-offset:-2px"':""}><td style="max-width:330px"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:3px">${pfBadge(p.p)}<span class="tagg ${p.kind==="official"?"":"ok"}">${p.kind==="official"?t("offTag"):t("ugc")}</span>${p.park==="busan"?`<span class="tagg" style="background:var(--red-soft);color:var(--red)">${t("parkBusan")}</span>`:p.park==="lw"?`<span class="tagg">${t("parkLw")}</span>`:""}</div>
+      <a href="${p.u}" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700">${p.t[L]}</a><div class="sm">${p.d.replaceAll("-",".")}</div></td>
+    <td><b>${p.who}</b><div class="sm">${p.cf==null?(L==="zh"?"官方账号":"공식 계정"):fmt(p.cf)}</div></td>
+    <td><b>${fmt(p.l)}</b></td><td>${fmt(p.cm)}</td><td>${fmt(p.sv)}</td><td>${fmt(p.sh)}</td>
+    <td>${r==null?"—":`<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;background:var(--track);border-radius:3px"><i style="display:block;height:100%;width:${Math.log10(1+r*100)/maxR*100}%;background:${r>=1?"var(--red)":"var(--gray)"};border-radius:3px"></i></div><b style="min-width:52px;text-align:right">${r>=1?"×"+r.toFixed(1):(r*100).toFixed(r<0.01?2:1)+"%"}</b></div>`}</td></tr>`;}).join("")+"</tbody>";
+  $("#refIns").innerHTML=REF_INS.map(([c,tx])=>`<li><span class="tg ${c}">${tagLabel(c)}</span><span>${tx[L]}</span></li>`).join("");
+}
+function matchRef(u){
+  u=(u||"").trim(); let m;
+  if((m=u.match(/x\.com\/([\w]+)/i))||(m=u.match(/twitter\.com\/([\w]+)/i))) return "x:"+m[1].toLowerCase();
+  if(m=u.match(/tiktok\.com\/@([\w.]+)/i)) return "tiktok:"+m[1].toLowerCase();
+  if(m=u.match(/bere\.al\/([\w.]+)/i)) return "bereal:"+m[1].toLowerCase();
+  const post=REF_POST.find(p=>u.includes(p.u.replace(/\/$/,""))||(p.p==="xhs"&&/rednote|xiaohongshu|xhslink/.test(u)&&u.includes("6afc029a000000002a00d586")));
+  if(post) return post.u;
+  if(/douyin\.com|rednote|xiaohongshu|xhslink/.test(u)) return "unknown-cn";
+  return null;
+}
+</script>
+<script>
+/* 页面逻辑 · 渲染 / 打分 / 切换 */
+const T2 = {
+ ko:{sideSearch:"메뉴, 계정 검색", sideTitle:"SNS 분석", sideG1:"계정 분석", sideG2:"참고", mAccount:"계정 분석 리포트", mChannels:"채널 종합 현황", mPosts:"게시물 데이터 분석", mBiz:"사업 배경", mSrc:"데이터 출처",
+   sideFoot:"마케팅 대행 제안용", n1:"대시보드", n2:"캠페인관리", n3:"SNS 분석", n4:"리포트", snapLbl:"기준일", pageTitle:"SNS 계정 분석 리포트", c1:"SNS 분석", c2:"분석 리포트", copy:"링크 복사",
+   fChannel:"채널", fAccount:"분석 계정", all:"전체", urlPh:"Instagram · Facebook 계정 링크 또는 아이디 입력 (예: instagram.com/lotteworldbusan)",
+   t1:"기본 분석", t2:"채널 종합", t3:"게시물 분석", t4:"사업 배경",
+   secCore:"핵심 지표", secCoreSub:"공개 프로필 기준", cmpTitle:"분석 계정 · 에버랜드 비교", lgThis:"분석 계정",
+   secHealth:"계정 건강 점수", secHealthSub:"검증 가능한 데이터만 반영 · 0–100", secBench:"경쟁 비교", secBenchSub:"테마파크 공식 계정 기준",
+   bF:"팔로워", bP:"총 게시물", bizSub:"언론 보도 기준", saved:"저장됨", official:"공식 계정 열기", copied:"링크를 복사했어요",
+   recentPost:"최근 게시", noRecent:"최근 게시일 확인 필요(로그인)", stLbl:"상태", act:"분석 보기", score:"점수"},
+ zh:{sideSearch:"搜索菜单、账号", sideTitle:"SNS 分析", sideG1:"账号分析", sideG2:"参考", mAccount:"账号分析报告", mChannels:"渠道整体现状", mPosts:"帖子数据分析", mBiz:"经营背景", mSrc:"数据来源",
+   sideFoot:"营销代理提案用", n1:"仪表盘", n2:"活动管理", n3:"SNS 分析", n4:"报告", snapLbl:"数据日期", pageTitle:"SNS 账号分析报告", c1:"SNS 分析", c2:"分析报告", copy:"复制链接",
+   fChannel:"平台", fAccount:"分析账号", all:"全部", urlPh:"输入 Instagram · Facebook 主页链接或账号 ID（例：instagram.com/lotteworldbusan）",
+   t1:"基础分析", t2:"渠道整体", t3:"帖子分析", t4:"经营背景",
+   secCore:"核心指标", secCoreSub:"基于公开主页", cmpTitle:"分析账号 · Everland 对比", lgThis:"分析账号",
+   secHealth:"账号健康分", secHealthSub:"仅基于可验证数据 · 0–100", secBench:"竞品对比", secBenchSub:"同类主题乐园官方账号",
+   bF:"粉丝", bP:"帖子总数", bizSub:"基于媒体报道", saved:"已收藏", official:"打开官方主页", copied:"已复制链接",
+   recentPost:"最近发帖", noRecent:"最近发帖日期需登录确认", stLbl:"状态", act:"查看分析", score:"分数"}
+};
+Object.keys(T2).forEach(l=>Object.assign(T[l],T2[l]));
+
+let lang="ko", current="instagram:lotteworldbusan", pfFilter="all";
+const $=s=>document.querySelector(s);
+const t=k=>T[lang][k];
+const fmt=n=>n==null?"—":n.toLocaleString(lang==="zh"?"zh-CN":"ko-KR");
+const short=n=>{ if(n==null) return "—"; const u=lang==="zh"?"万":"만"; return n>=10000?(n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+u:fmt(n); };
+const daysAgo=d=>d?Math.round((new Date(SNAP)-new Date(d))/864e5):null;
+const raf=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+const IG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+const FB_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg>';
+const VB='<svg class="vb" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.6-1.2 3.2 1.2 3.2-3 1.6-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.6L3.3 13 2.1 9.8l3-1.6.9-3.3 3.4.4z"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+
+function applyI18n(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i); if(v!=null) el.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("#url").placeholder=t("urlPh"); $("#snapTop").textContent=SNAP;
+}
+function score(a){
+  const dims=[];
+  dims.push({k:"dScale",v:Math.min(25,Math.max(0,Math.log10(a.followers)/6*25)),why:`${short(a.followers)} · log₁₀/6`});
+  const d=daysAgo(a.lastPost);
+  dims.push(d==null?{k:"dActive",v:null}:{k:"dActive",v:d<=3?25:d>=60?0:25*(1-(d-3)/57),why:`${d}${t("days")}`});
+  if(a.lastReact!=null){const er=(a.lastReact+(a.lastShare||0))/a.followers*100; dims.push({k:"dEng",v:Math.min(25,er*25),why:`${er<0.01?er.toFixed(4):er.toFixed(2)}%`});}
+  else dims.push({k:"dEng",v:null});
+  dims.push({k:"dRel",v:Math.min(25,(a.following||0)/50*25),why:`${t("kFollowing")} ${a.following}`});
+  const have=dims.filter(x=>x.v!=null);
+  return {dims,total:Math.round(have.reduce((s,x)=>s+x.v,0)/(have.length*25)*100)};
+}
+const gradeOf=s=>s>=75?"A":s>=55?"B":s>=35?"C":"D";
+const GC={A:"#1a9d55",B:"#5a8f00",C:"#d68a00",D:"#ee2531"};
+const GBG={A:"#e8f6ee",B:"#eef6e0",C:"#fff3df",D:"#fdeced"};
+function ringSVG(v,size,stroke,color){const r=(size-stroke)/2, C=2*Math.PI*r;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#efeff1" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`;}
+function tagLabel(c){return ({ko:{bad:"문제",warn:"리스크",good:"강점",op:"기회"},zh:{bad:"问题",warn:"风险",good:"优势",op:"机会"}})[lang][c];}
+
+function parse(u){
+  u=(u||"").trim(); if(!u) return null;
+  if(/^@?[\w.]+$/.test(u)) return {platform:pfFilter==="facebook"?"facebook":"instagram",handle:u.replace("@","").toLowerCase()};
+  const m=u.match(/(instagram|facebook|fb)\.com\/(?:profile\.php\?id=)?([\w.\-]+)/i);
+  return m?{platform:m[1].toLowerCase()==="instagram"?"instagram":"facebook",handle:m[2].toLowerCase()}:null;
+}
+function run(u){
+  const box=$("#loading");
+  const rk=matchRef(u);
+  if(rk){ if(rk==="unknown-cn"){box.style.display="block";$("#loadTitle").textContent="";$("#steps").innerHTML=`<div class="notice">${t("notFound")}</div>`;return;}
+    box.style.display="none"; showPane("refs"); refC="all"; renderRefs(rk); const el=document.getElementById("ref-"+rk.replace(":","-"));
+    if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); else {box.style.display="block";$("#loadTitle").textContent="";$("#steps").innerHTML=`<div class="notice">${t("notFound")}</div>`;} return; }
+  const p=parse(u);
+  box.style.display="block";
+  if(!p){$("#loadTitle").textContent="";$("#steps").innerHTML=`<div class="notice">${t("badUrl")}</div>`;return;}
+  const key=`${p.platform}:${p.handle}`;
+  $("#loadTitle").textContent=`${t("loading")} · ${p.platform==="instagram"?"Instagram":"Facebook"} @${p.handle}`;
+  $("#steps").innerHTML=t("steps").map(s=>`<li><span class="dot"></span>${s}</li>`).join("");
+  const lis=[...document.querySelectorAll("#steps li")]; let i=0; lis[0].classList.add("run");
+  const iv=setInterval(()=>{lis[i].classList.remove("run");lis[i].classList.add("done");i++;
+    if(i<lis.length) lis[i].classList.add("run");
+    else{clearInterval(iv);setTimeout(()=>{
+      if(DB[key]){box.style.display="none";current=key;showPane("basic");render();$("#profWrap").scrollIntoView({behavior:"smooth",block:"start"});}
+      else{$("#loadTitle").textContent="";$("#steps").innerHTML=`<div class="notice">${t("notFound")}</div>`;}
+    },200);}
+  },350);
+}
+
+function render(){
+  const a=DB[current], s=score(a), ig=a.platform==="instagram", d=daysAgo(a.lastPost);
+  $("#pc").innerHTML=`<div class="av ${ig?"":"fb"}">${a.handle.slice(0,2).toUpperCase()}</div>
+   <div style="min-width:0"><h3>@${a.handle} ${VB}<span class="tagg ok">✓ ${t("verified")}</span></h3>
+   <div class="s">${a.name} · ${ig?"Instagram":"Facebook"}${a.isBench?` · <b>Benchmark</b>`:""}</div>
+   <div class="icons"><a href="${a.url}" target="_blank" rel="noopener" style="color:${ig?"#d62976":"#1877f2"}">${ig?IG_SVG:FB_SVG}</a></div></div>`;
+  $("#pbtns").innerHTML=`<button class="gbtn" type="button">🔖 ${t("saved")}</button><a class="rbtn" href="${a.url}" target="_blank" rel="noopener">${t("official")}</a>`;
+  $("#intro").innerHTML=`<div class="lbl">SNS ${lang==="ko"?"소개":"简介"}</div><div class="bio">${a.bio}</div>
+   <div class="stats"><div><small>${t("kFollowers")}</small><b>${short(a.followers)}</b></div><div><small>${t("kFollowing")}</small><b>${fmt(a.following)}</b></div><div><small>${t("kPosts")}</small><b>${a.posts==null?"—":fmt(a.posts)}</b></div></div>
+   <div class="ft">${a.lastPost?`${t("recentPost")} ${a.lastPost.replaceAll("-",".")}`:t("noRecent")} · ${t("snapAt")}${SNAP.replaceAll("-",".")}</div>`;
+  // platform tabs: accounts sharing the handle across platforms
+  const sib=Object.entries(DB).filter(([,v])=>v.handle===a.handle);
+  $("#ptabs").innerHTML=sib.map(([k,v])=>`<button data-k="${k}" class="${k===current?"on":""}">${v.platform==="instagram"?IG_SVG:FB_SVG}${v.platform==="instagram"?"인스타그램":"페이스북"}</button>`).join("");
+  if(lang==="zh") $("#ptabs").querySelectorAll("button").forEach((b,i)=>b.lastChild.textContent=sib[i][1].platform==="instagram"?"Instagram":"Facebook");
+  $("#ptabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=b.dataset.k;render();});
+
+  const er=a.lastReact!=null?(a.lastReact+(a.lastShare||0))/a.followers*100:null;
+  const months=a.since?Math.round((new Date(SNAP)-new Date(a.since+"-01"))/(864e5*30.4)):null;
+  const K=[[t("kFollowers"),short(a.followers),fmt(a.followers)],
+    [t("kPosts"),a.posts==null?null:fmt(a.posts),months&&a.posts?`≈ ${(a.posts/months).toFixed(0)} ${t("perMonth")}`:"&nbsp;"],
+    [t("kLast"),d==null?null:`${d}${t("days")}`,a.lastPost?a.lastPost.replaceAll("-","."):"&nbsp;"],
+    [t("kER"),er==null?null:(er<0.01?er.toFixed(4):er.toFixed(2))+"%",er==null?"&nbsp;":`${a.lastReact+(a.lastShare||0)} / ${fmt(a.followers)}`]];
+  $("#kpis").innerHTML=K.map(([k,v,dd])=>`<div class="in kpi"><div class="k">${k}</div>${v==null?`<div class="v na">${t("needLogin")}</div>`:`<div class="v">${v}</div>`}<div class="d">${dd}</div></div>`).join("");
+
+  const B=DB[BENCH.key];
+  const rows=[[t("kFollowers"),a.followers,B.followers],[t("kPosts"),a.posts,B.posts],[t("kFollowing"),a.following,B.following]];
+  $("#cmp").innerHTML=rows.map(([n,x,y])=>{const m=Math.max(x||0,y||0)||1;
+    return `<div class="cmp"><div class="n">${n}</div><div class="bb"><i class="a" data-w="${x==null?0:x/m*100}"></i><i class="b" data-w="${y/m*100}"></i></div><div class="vv">${x==null?"—":fmt(x)} / ${fmt(y)}</div></div>`}).join("");
+
+  const g=gradeOf(s.total);
+  $("#ring").innerHTML=ringSVG(s.total,132,11,GC[g])+`<div class="c"><div><b>${s.total}</b><small>/ 100</small><br><span class="gr" style="background:${GBG[g]};color:${GC[g]}">${g} · ${t("grade")[g]}</span></div></div>`;
+  $("#dims").innerHTML=s.dims.map(x=>`<div class="lb ${x.v!=null?"hl":""}" style="grid-template-columns:70px 1fr 60px"><span>${t(x.k)}</span><div class="t"><i class="${x.v==null?"na":""}" data-w="${x.v==null?100:x.v/25*100}"></i></div><span class="p">${x.v==null?t("pending"):Math.round(x.v)+"/25"}</span></div>
+     <div class="sm" style="margin:-2px 0 6px 82px">${x.v==null?t("needLogin"):x.why}</div>`).join("");
+  $("#diag").innerHTML=(DIAG[current]||[]).map(([c,tx])=>`<li><span class="tg ${c}">${tagLabel(c)}</span><span>${tx[lang]}</span></li>`).join("");
+
+  const benchList=(field)=>{const list=Object.entries(DB).filter(([,v])=>v[field]!=null).sort((x,y)=>y[1][field]-x[1][field]);const m=list[0][1][field];
+    return list.map(([k,v])=>`<div class="lb ${k===current?"hl":""}" data-tip="${v.name}<br><b>${fmt(v[field])}</b>"><span><span class="pf ${v.platform==="instagram"?"ig":"fb"}">${v.platform==="instagram"?"IG":"FB"}</span> @${v.handle}</span><div class="t"><i data-w="${Math.max(.6,v[field]/m*100)}"></i></div><span class="p">${short(v[field])}</span></div>`).join("");};
+  $("#benchF").innerHTML=benchList("followers"); $("#benchP").innerHTML=benchList("posts");
+  bindTips("#benchF .lb, #benchP .lb");
+  raf(()=>document.querySelectorAll("#cmp i, #dims i, #benchF i, #benchP i").forEach(i=>i.style.width=i.dataset.w+"%"));
+  renderChips();
+}
+
+function status(a){const d=daysAgo(a.lastPost);
+  if(d==null) return ["na",t("stNa")]; if(d>60) return ["bad",t("stBad")];
+  if(a.followers<5000||(a.lastReact!=null&&a.lastReact/a.followers<0.001)) return ["warn",t("stWarn")];
+  return ["good",t("stGood")];}
+function renderOverview(){
+  const own=Object.entries(DB).filter(([,v])=>!v.isBench);
+  const total=own.reduce((s,[,v])=>s+v.followers,0);
+  const ver=own.filter(([,v])=>v.lastPost), active=ver.filter(([,v])=>daysAgo(v.lastPost)<=30).length;
+  const gap=Math.round(BENCH.followers/DB["instagram:lotteworldbusan"].followers*10)/10;
+  $("#ovKpis").innerHTML=[[t("ovTotal"),short(total),t("ovTotalD")],[t("ovActive"),`${active} / ${ver.length}`,t("ovActiveD")],[t("ovGap"),`×${gap}`,t("ovGapD")]]
+    .map(([k,v,d])=>`<div class="in kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  $("#ovTable").innerHTML=`<thead><tr><th>${t("thCh")}</th><th style="color:var(--red)">${t("score")}</th><th>${t("thF")}</th><th>${t("thP")}</th><th>${t("thL")}</th><th>${t("thE")}</th><th>${t("thS")}</th><th></th></tr></thead><tbody>`+
+   own.map(([k,v])=>{const [c,l]=status(v), sc=score(v).total, g=gradeOf(sc), d=daysAgo(v.lastPost);
+    return `<tr><td><div class="who"><div class="av ${v.platform==="instagram"?"":"fb"}">${v.handle.slice(0,2).toUpperCase()}</div><div><b>@${v.handle} <span class="pf ${v.platform==="instagram"?"ig":"fb"}">${v.platform==="instagram"?"IG":"FB"}</span></b><small>${v.name}</small></div></div></td>
+    <td><span class="mring">${ringSVG(sc,36,3.5,GC[g])}<span>${sc}</span></span></td>
+    <td><b>${fmt(v.followers)}</b></td><td>${fmt(v.posts)}</td>
+    <td>${v.lastPost?`<b>${v.lastPost.replaceAll("-",".")}</b><div class="sm">${d}${t("days")}</div>`:"—"}</td>
+    <td>${v.lastReact!=null?v.lastReact+(v.lastShare?` <span class="sm">+${v.lastShare} share</span>`:""):"—"}</td>
+    <td><span class="st ${c}">${l}</span></td><td><button class="tbtn" data-k="${k}">${t("act")}</button></td></tr>`;}).join("")+"</tbody>";
+  document.querySelectorAll("#ovTable .tbtn").forEach(b=>b.onclick=()=>{current=b.dataset.k;$("#url").value=DB[current].url;showPane("basic");render();window.scrollTo({top:0,behavior:"smooth"});});
+  const li=arr=>arr.map(([c,tx,src])=>`<li><span class="tg ${c}">${tagLabel(c)}</span><span>${tx[lang]}${src?`<a href="${src}" target="_blank" rel="noopener">↗</a>`:""}</span></li>`).join("");
+  $("#keyFind").innerHTML=li(KEY); $("#bizFind").innerHTML=li(BIZ);
+}
+
+function runImport(){
+  const F=+$("#impF").value||1;
+  const rows=$("#impData").value.trim().split(/\n+/).map(l=>l.split(/[,\t]/).map(x=>x.trim())).filter(r=>r.length>=3&&!isNaN(+r[1]));
+  if(!rows.length){$("#impOut").innerHTML=`<div class="notice">${lang==="zh"?"未识别到有效数据，格式：日期,点赞,评论,类型":"유효한 데이터가 없습니다. 형식: 날짜,좋아요,댓글,유형"}</div>`;return;}
+  const posts=rows.map(r=>({date:r[0],likes:+r[1],com:+r[2]||0,type:(r[3]||"post").toLowerCase()})).sort((a,b)=>a.date<b.date?-1:1);
+  posts.forEach(p=>p.er=(p.likes+p.com)/F*100);
+  const avg=posts.reduce((s,p)=>s+p.er,0)/posts.length;
+  const sorted=[...posts].sort((a,b)=>a.er-b.er), med=sorted[Math.floor(sorted.length/2)].er;
+  const byType={}; posts.forEach(p=>(byType[p.type]=byType[p.type]||[]).push(p.er));
+  const ds=posts.map(p=>new Date(p.date)).filter(d=>!isNaN(d)), span=ds.length>1?(Math.max(...ds)-Math.min(...ds))/864e5:null;
+  const max=Math.max(...posts.map(p=>p.er));
+  const L=lang==="zh"?{avg:"平均互动率",med:"中位数",freq:"每周发帖",n:"样本帖子",type:"类型 · 平均互动率",per:"每条帖子互动率"}:{avg:"평균 참여율",med:"중앙값",freq:"주간 게시",n:"샘플 게시물",type:"유형별 평균 참여율",per:"게시물별 참여율"};
+  $("#impOut").innerHTML=`<div class="g g3">
+    <div class="in kpi"><div class="k">${L.avg}</div><div class="v">${avg.toFixed(2)}%</div><div class="d">${L.med} ${med.toFixed(2)}%</div></div>
+    <div class="in kpi"><div class="k">${L.freq}</div><div class="v">${span?(posts.length/span*7).toFixed(1):"—"}</div><div class="d">&nbsp;</div></div>
+    <div class="in kpi"><div class="k">${L.n}</div><div class="v">${posts.length}</div><div class="d">&nbsp;</div></div></div>
+    <div style="font-weight:800;font-size:13px;margin-top:18px">${L.per}</div>
+    <div class="vbars">${posts.map(p=>`<div class="c" data-tip="${p.date} · ${p.type}<br>❤ ${fmt(p.likes)} · 💬 ${fmt(p.com)}<br><b>${p.er.toFixed(2)}%</b>"><i style="height:${p.er/max*100}%"></i></div>`).join("")}</div>
+    <div class="vl">${posts.map(p=>`<span>${p.date.slice(5)}</span>`).join("")}</div>
+    <div style="font-weight:800;font-size:13px;margin-top:18px">${L.type}</div>
+    ${Object.entries(byType).map(([k,v])=>{const m=v.reduce((a,b)=>a+b,0)/v.length;return `<div class="lb hl" style="grid-template-columns:110px 1fr 60px"><span>${k} (${v.length})</span><div class="t"><i style="width:${m/max*100}%"></i></div><span class="p">${m.toFixed(2)}%</span></div>`}).join("")}`;
+  bindTips("#impOut .c");
+}
+function impEmpty(){$("#impOut").innerHTML=`<div class="empty"><b>${lang==="zh"?"还没有导入数据":"아직 입력된 데이터가 없어요"}</b>${t("impEmpty")}</div>`;}
+
+function bindTips(sel){const tip=$("#tip");document.querySelectorAll(sel).forEach(el=>{
+  el.onmousemove=e=>{tip.innerHTML=el.dataset.tip;tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";};
+  el.onmouseleave=()=>tip.style.display="none";});}
+
+function renderChips(){
+  $("#pfChips").innerHTML=[["all",t("all")],["instagram","Instagram"],["facebook","Facebook"]].map(([k,l])=>`<button type="button" class="chip ${pfFilter===k?"on":""}" data-pf="${k}">${l}</button>`).join("");
+  $("#pfChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pfFilter=b.dataset.pf;renderChips();});
+  $("#chips").innerHTML=Object.entries(DB).filter(([k,v])=>(!v.isBench||k===BENCH.key)&&(pfFilter==="all"||v.platform===pfFilter)).map(([k,v])=>`<button type="button" class="chip ${k===current?"on":""}" data-k="${k}"><span class="pf ${v.platform==="instagram"?"ig":"fb"}">${v.platform==="instagram"?"IG":"FB"}</span>@${v.handle}${v.isBench?` · ${lang==="zh"?"对标":"비교"}`:""}</button>`).join("");
+  $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("#url").value=DB[b.dataset.k].url;run(DB[b.dataset.k].url);});
+}
+function renderSources(){
+  const s=[["Instagram @lotteworldbusan","https://www.instagram.com/lotteworldbusan/"],["Instagram @lottewaterpark","https://www.instagram.com/lottewaterpark/"],["Facebook /lotteworldbusan","https://www.facebook.com/lotteworldbusan"],["Facebook /lottewaterpark","https://www.facebook.com/lottewaterpark"],["Instagram @witheverland","https://www.instagram.com/witheverland/"],["KNN 2026.10.07","https://news.knn.co.kr/news/article/192959"],["Economist Korea 2026.10","https://economist.co.kr/article/view/ecn202610280030"],["Wikitree","https://www.wikitree.co.kr/articles/1169391"],["IG @happylotteworld","https://www.instagram.com/happylotteworld/"],["IG @gyeongjuworld_official","https://www.instagram.com/gyeongjuworld_official/"],["IG @skylinelugekorea","https://www.instagram.com/skylinelugekorea/"],["IG @busanxthesky","https://www.instagram.com/busanxthesky/"],["IG @universal_studios_japan","https://www.instagram.com/universal_studios_japan"],["X @TDR_PR","https://x.com/tdr_pr"],["X @USJ_Official","https://x.com/usj_official"],["TikTok @yomiuriland_com","https://www.tiktok.com/@yomiuriland_com"],["BeReal @yomiuriland","https://bere.al/yomiuriland"],["抖音 · 小红书 6건","https://v.douyin.com/dIDCy6rpa7Y/"]];
+  $("#sources").innerHTML=`<li>${lang==="zh"?"公开主页数据（未登录状态）采集于 ":"공개 프로필 데이터(비로그인) 수집일 "}${SNAP} (KST)</li>`+s.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join("");
+}
+function showPane(p){
+  document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
+  document.querySelectorAll("#stabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  document.querySelectorAll(".mi[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===p||(p==="basic"&&b.dataset.go==="basic")));
+}
+function toast(m){const el=$("#toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",1600);}
+function rerender(){applyI18n();renderOverview();renderSources();renderRefs();render();if($("#impOut .kpi"))runImport();else impEmpty();}
+
+$("#form").onsubmit=e=>{e.preventDefault();run($("#url").value);};
+document.querySelectorAll("#stabs button").forEach(b=>b.onclick=()=>showPane(b.dataset.p));
+document.querySelectorAll(".mi[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;
+  if(g==="src"){$("#src").scrollIntoView({behavior:"smooth"});return;}
+  showPane(g);$("#ptabs").scrollIntoView({behavior:"smooth",block:"start"});});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("snsLang2",lang)}catch(e){}rerender();});
+$("#impRun").onclick=runImport;
+$("#impClear").onclick=()=>{$("#impData").value="";impEmpty();};
+$("#copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(DB[current].url);toast(t("copied"));}catch(e){toast(DB[current].url);}};
+try{const l=localStorage.getItem("snsLang2");if(l)lang=l;}catch(e){}
+$("#url").value=DB[current].url;
+rerender();
+</script>
+</body>
+</html>
